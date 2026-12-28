@@ -1,0 +1,80 @@
+{
+  "model_name": "Averaged Structured Perceptron",
+  "model_family": "Sequence (Discriminative)",
+  "model_type": "structured_perceptron",
+  "selection_criterion": "Highest strict seqeval IOB2 micro F1 on 200-recipe test split",
+  "dataset": {
+    "source": "/content/TASTEset.csv",
+    "split_file": "/content/ner_split.json",
+    "total_recipes": 1000,
+    "train_recipes": 800,
+    "test_recipes": 200,
+    "train_lines": 4288,
+    "test_lines": 1086,
+    "train_tokens": 26611,
+    "test_tokens": 6714,
+    "seed": 42
+  },
+  "labels": [
+    "O",
+    "B-FOOD",
+    "I-FOOD",
+    "B-QUANTITY",
+    "I-QUANTITY",
+    "B-UNIT",
+    "I-UNIT"
+  ],
+  "keep_entities": [
+    "FOOD",
+    "QUANTITY",
+    "UNIT"
+  ],
+  "metrics": {
+    "Token_Accuracy": 0.962169,
+    "Precision": 0.964342,
+    "Recall": 0.964342,
+    "F1_Score": 0.964342,
+    "Train_Time_Sec": 13.5087,
+    "Invalid_BIO_Count": 0,
+    "BIO_Repair_Applied": false
+  },
+  "per_entity_metrics": {
+    "FOOD": {
+      "precision": 0.9270650263620387,
+      "recall": 0.9270650263620387,
+      "f1": 0.9270650263620387,
+      "support": 1138
+    },
+    "QUANTITY": {
+      "precision": 0.9846570397111913,
+      "recall": 0.9846570397111913,
+      "f1": 0.9846570397111913,
+      "support": 1108
+    },
+    "UNIT": {
+      "precision": 0.9859154929577465,
+      "recall": 0.9859154929577465,
+      "f1": 0.9859154929577465,
+      "support": 923
+    }
+  },
+  "feature_extractor": {
+    "name": "sent2features",
+    "shared_across_all_models": true,
+    "dict_vectorizer_dim": 32538,
+    "feature_groups": [
+      "word.lower, prefix1..3, suffix1..4",
+      "word.shape, word.short_shape",
+      "digit, number, fraction (ASCII + Unicode), slash, hyphen, alpha, punct flags",
+      "title, upper, lower flags, word length & length bucket",
+      "sentence position (index, from_end, ratio, bucket, BOS, EOS)",
+      "context window features (-2, -1, +1, +2) and adjacent word bigrams (-1_0, 0_+1)"
+    ]
+  },
+  "saved_files": [
+    "best_model.joblib",
+    "best_model_info.json",
+    "weights.npz",
+    "feature_vocab.json"
+  ]
+}
