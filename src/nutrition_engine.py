@@ -139,7 +139,7 @@ class NutritionEngine:
             score = difflib.SequenceMatcher(None, q, best).ratio()
             return best, round(max(score, 0.75), 2)
 
-        close = difflib.get_close_matches(q, self.food_names, n=1, cutoff=0.45)
+        close = difflib.get_close_matches(q, self.food_names, n=1, cutoff=0.72)
         if close:
             best = close[0]
             score = difflib.SequenceMatcher(None, q, best).ratio()
